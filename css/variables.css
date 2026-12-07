@@ -1,0 +1,18 @@
+:root {
+  color-scheme: dark;
+  --bg: #0B0E0D;
+  --surface: #131816;
+  --surface-raised: #18201C;
+  --border: #222B27;
+  --text: #F3F5F4;
+  --muted: #9CA8A3;
+  --accent: #06d417;
+  --accent-ink: #050A07;
+  --font-main: "Manrope", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --header-height: 76px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --page-width: 1160px;
+  --ease: 220ms ease;
+}

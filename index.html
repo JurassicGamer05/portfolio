@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0E0D">
+  <meta name="description" content="David Gölzner — software, game development and creative technology portfolio.">
+  <title>Portfolio - David Gölzner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" data-view="home" aria-label="David Gölzner home">
+      <img src="assets/images/logo.png" alt="" class="brand-logo">
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"
+      aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="projects">Projects</button>
+      <button class="nav-link" data-view="skills">Skills</button>
+      <button class="nav-link" data-view="career">Career</button>
+      <button class="nav-link" data-view="about">About</button>
+    </nav>
+
+    <button class="button button-primary header-cta" data-contact>Contact Me <span aria-hidden="true">↗</span></button>
+  </header>
+
+  <main id="main-content">
+    <!-- HOME -->
+    <section class="view active" id="view-home" aria-labelledby="home-title">
+      <div class="page-shell home-shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span>Searching for a passionate developer?</p>
+            <h1 id="home-title">Building things<br>that <span class="accent">move ideas</span><br>forward.</h1>
+            <p class="hero-subtitle">I'm <strong>David Gölzner</strong> - a developer interested in the intersection of
+              software, games and emerging technology.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" data-view="projects">Explore my work <span
+                  aria-hidden="true">↗</span></button>
+              <button class="button button-quiet" data-view="about">A bit about me <span
+                  aria-hidden="true">↓</span></button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="portrait-frame">
+              <img src="assets/images/profile-placeholder.svg" alt="Placeholder for David's profile photo">
+              <div class="portrait-caption"><span class="caption-dot"></span>DEVELOPER & MEDIA TECHNOLOGIST</div>
+            </div>
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+          </div>
+        </div>
+
+        <div class="intro-strip">
+          <div>
+            <p class="eyebrow">A CHANGING WORLD</p>
+            <h2 style="font-size: xxx-large;">Surviving the <br><span class="accent">Era of AI</span></h2>
+          </div>
+          <p style="font-size: large;">The world is changing so radically, and we're all running to catch up. And I am
+            no exception. With skills in <span class="accent">Prompt Engineering</span>, <span class="accent">Agentic
+              Coding</span>, and <span class="accent">AI Integration</span> I aim to keep pace with emerging tech and
+            bring fresh, relevant knowledge to the table.</p>
+        </div>
+
+        <div class="role-grid">
+          <article class="role-card">
+            <div class="role-image-tile"><img src="assets/images/code.png" alt="" class="role-image"></div>
+            <h3>Software Engineer</h3>
+          </article>
+          <article class="role-card">
+            <div class="role-image-tile"><img src="assets/images/game-dev.png" alt="" class="role-image"></div>
+            <h3>Game Developer</h3>
+          </article>
+          <article class="role-card">
+            <div class="role-image-tile"><img src="assets/images/artificial-intelligence.png" alt="" class="role-image">
+            </div>
+            <h3>AI Workflow Integrator</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="view" id="view-projects" aria-labelledby="projects-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SELECTED WORK / 2024-2026</p>
+            <h1 id="projects-title">Things I've <span class="accent">made.</span></h1>
+          </div>
+          <p>A mix of university work, experiments and projects built out of curiosity and passion.</p>
+        </div>
+
+        <article class="project-detail" id="project-detail" aria-live="polite"></article>
+        <nav class="project-detail-nav" id="project-detail-navigation" aria-label="Project navigation">
+          <button class="icon-button" type="button" data-project-step="-1" aria-label="Previous project"><-< /button>
+              <button class="icon-button" type="button" data-project-step="1" aria-label="Next project">-></button>
+        </nav>
+        <div class="project-category">
+          <div class="subheading-row">
+            <h2>University Projects</h2><span class="eyebrow">01 - UNIVERSITY & PROFESSIONAL</span>
+          </div>
+          <div class="project-rail" id="professional-projects" aria-label="Professional projects"></div>
+        </div>
+        <div class="project-category">
+          <div class="subheading-row">
+            <h2>Passion projects</h2><span class="eyebrow">02 - PERSONAL & INDIE</span>
+          </div>
+          <div class="project-rail" id="personal-projects" aria-label="Personal projects"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="view" id="view-skills" aria-labelledby="skills-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TOOLS / MINDSET / METHODS</p>
+            <h1 id="skills-title">My <span class="accent">toolkit.</span></h1>
+          </div>
+          <p>A practical mix of technical foundations, modern workflows and the human skills behind good engineering.
+          </p>
+        </div>
+        <div id="skills-content" class="skills-layout"></div>
+      </div>
+    </section>
+
+    <!-- CAREER -->
+    <section class="view" id="view-career" aria-labelledby="career-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE JOURNEY SO FAR</p>
+            <h1 id="career-title">Learning by <span class="accent">building.</span></h1>
+          </div>
+          <p>Every milestone added a new perspective, skill or reason to keep exploring.</p>
+        </div>
+        <div class="timeline-wrap">
+          <div class="timeline-track" id="career-timeline" role="tablist" aria-label="Career milestones"></div>
+        </div>
+        <article class="career-detail" id="career-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" id="view-about" aria-labelledby="about-title">
+      <div class="page-shell about-shell">
+        <div class="about-copy">
+          <p class="eyebrow">THE PERSON BEHIND THE SCREEN</p>
+          <h1 id="about-title">A little more<br><span class="accent">human.</span></h1>
+          <p class="about-lead">I'm David - a media technology student, developer, gamer, dinosaur fan and lifelong
+            learner with a passion to create epic experiences.</p>
+
+          <p>I enjoy the process just as much as the result: asking questions, trying new ideas, getting things wrong
+            and iterating until something clicks. I'm especially drawn to projects where technology and creativity meet.
+          </p>
+
+          <p>Outside of coding, you'll usually find me gaming, watching series, exploring visual ideas, learning
+            something new or spending time with family and friends.</p>
+
+          <p>Living with a physical limitation has taught me to adapt my approach to life and look at things from
+            different perspectives. These experiences have also influenced the way I approach software development and
+            problem-solving. Although I'm a little introverted, I enjoy meeting motivated people, exchanging ideas and
+            learning from their experiences.</p>
+
+          <div class="about-note"><span class="accent">MY PHILOSOPHY</span><br>Stay curious. Build for memory. Keep
+            evolving.</div>
+          <button class="button button-primary" data-contact>Let's talk <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="slideshow" aria-label="A few snapshots of my life">
+          <div class="slide-frame">
+            <img id="about-slide-image" src="assets/images/about-setup.svg"
+              alt="Placeholder showing a coding desk setup">
+            <div class="slide-overlay"><span id="slide-count">01 / 04</span>
+              <p id="slide-caption">The place where ideas take shape — my desk setup.</p>
+            </div>
+          </div>
+          <div class="slide-controls">
+            <div class="slide-dots" id="slide-dots" aria-label="Choose slide"></div>
+            <div class="slide-arrows"><button class="icon-button" id="slide-prev"
+                aria-label="Previous photo">←</button><button class="icon-button" id="slide-next"
+                aria-label="Next photo">→</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© <span id="year"></span> David Gölzner</span><span>DESIGNED TO KEEP EVOLVING <span
+        class="accent">✳</span></span><small class="icon-attribution">Icons by <a href="https://www.flaticon.com/"
+        target="_blank" rel="noopener noreferrer">Flaticon</a></small><button data-contact>Get in touch ↗</button>
+  </footer>
+
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <form method="dialog" class="dialog-close-form"><button class="icon-button"
+        aria-label="Close contact dialog">×</button></form>
+    <p class="eyebrow">HAVE SOMETHING IN MIND?</p>
+    <h2 id="contact-title">Let's make it<br><span class="accent">happen.</span></h2>
+    <p>Have a project, opportunity or just want to connect? I'd be happy to hear from you.</p>
+    <a class="button button-primary contact-email" href="mailto:goelznerdavid@gmail.com">goelznerdavid@gmail.com <span
+        aria-hidden="true">↗</span></a>
+    <p class="dialog-hint">You can also contact me via Discord if you prefer: JurassicGamer05</p>
+  </dialog>
+  <div class="dialog-backdrop" id="dialog-backdrop"></div>
+</body>
+
+</html>
