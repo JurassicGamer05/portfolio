@@ -55,14 +55,14 @@
         card.type = "button";
         card.dataset.projectId = project.id;
         card.innerHTML = `<img src="${project.image}" alt=""><div class="project-card-copy"><span>${project.label} · ${project.year}</span><h3>${project.title}</h3></div>`;
-        card.addEventListener("click", () => selectProject(project.id));
+        card.addEventListener("click", () => selectProject(project.id, false, true));
         target.append(card);
       });
     });
     if (data.projects.length) selectProject(data.projects[0].id);
   }
 
-  function selectProject(id, scrollRail = false) {
+  function selectProject(id, scrollRail = false, revealDetail = false) {
     const project = data.projects.find(item => item.id === id);
     if (!project) return;
     selectedProjectId = id;
@@ -82,6 +82,7 @@
       project.link ? `<a class="text-link" href="${project.link}" target="_blank" rel="noopener noreferrer">Check out ↗</a>` : ""
     ].filter(Boolean).join("");
     projectDetail.innerHTML = `<img src="${project.image}" alt="Preview image for ${project.title}"><div class="detail-copy"><p class="eyebrow">${project.label} / ${project.year}</p><h2>${project.title}</h2><p>${project.description}</p><div class="tag-list">${project.stack.map(tag => `<span class="tag">${tag}</span>`).join("")}</div><div class="detail-links">${links || '<span class="eyebrow">PROJECT LINKS TO BE ADDED</span>'}</div></div>`;
+    if (revealDetail) projectDetail.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   $$("[data-project-step]", projectNavigation).forEach(button => {
@@ -127,19 +128,30 @@
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
     });
-    $("#career-detail").innerHTML = `<img src="${item.image}" alt="Visual for ${item.title}"><div class="career-detail-copy"><p class="eyebrow">${item.date} / MILESTONE ${String(index + 1).padStart(2, "0")}</p><h2>${item.heading}</h2><p>${item.description}</p></div>`;
+    $("#career-detail").innerHTML = `<div class="career-detail-copy"><p class="eyebrow">${item.date} / MILESTONE ${String(index + 1).padStart(2, "0")}</p><h2>${item.heading}</h2><p>${item.description}</p></div>`;
   }
 
   // Accessible image carousel with previous/next and direct dot navigation.
   let slideIndex = 0;
+  let slideRequest = 0;
   function renderSlide() {
+    const request = ++slideRequest;
     const slide = data.slides[slideIndex];
-    $("#about-slide-image").src = slide.image;
-    $("#about-slide-image").alt = slide.alt;
-    $("#slide-caption").textContent = slide.caption;
-    $("#slide-count").textContent = `${String(slideIndex + 1).padStart(2, "0")} / ${String(data.slides.length).padStart(2, "0")}`;
-    $("#slide-dots").innerHTML = data.slides.map((_, index) => `<button class="slide-dot ${index === slideIndex ? "active" : ""}" aria-label="Show photo ${index + 1}" aria-current="${index === slideIndex ? "true" : "false"}"></button>`).join("");
-    $$(".slide-dot").forEach((dot, index) => dot.addEventListener("click", () => { slideIndex = index; renderSlide(); }));
+    const image = new Image();
+    image.onload = () => {
+      if (request !== slideRequest) return;
+      const currentImage = $("#about-slide-image");
+      currentImage.src = slide.image;
+      currentImage.alt = slide.alt;
+      $("#slide-caption").textContent = slide.caption;
+      $("#slide-count").textContent = `${String(slideIndex + 1).padStart(2, "0")} / ${String(data.slides.length).padStart(2, "0")}`;
+      $("#slide-dots").innerHTML = data.slides.map((_, index) => `<button class="slide-dot ${index === slideIndex ? "active" : ""}" aria-label="Show photo ${index + 1}" aria-current="${index === slideIndex ? "true" : "false"}"></button>`).join("");
+      $$(".slide-dot").forEach((dot, index) => dot.addEventListener("click", () => { slideIndex = index; renderSlide(); }));
+    };
+    image.onerror = () => {
+      if (request === slideRequest) console.error(`Unable to load slideshow image: ${slide.image}`);
+    };
+    image.src = slide.image;
   }
   $("#slide-prev").addEventListener("click", () => { slideIndex = (slideIndex - 1 + data.slides.length) % data.slides.length; renderSlide(); });
   $("#slide-next").addEventListener("click", () => { slideIndex = (slideIndex + 1) % data.slides.length; renderSlide(); });
